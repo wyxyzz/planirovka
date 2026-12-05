@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квартира 76 · 3D-планировка</title>
+<style>
+:root{color-scheme:light;--paper:#f4f3ed;--white:#fbfaf6;--ink:#203831;--muted:#536760;--line:#d5dcd1;--accent:#23644f;--tint:#e5eee4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,'Segoe UI',sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{width:min(1510px,100%);margin:auto;padding:clamp(16px,3vw,46px)}header{display:flex;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:24px}.project{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}h1{margin:.25rem 0 0;font-size:clamp(1.85rem,4vw,3.7rem);line-height:1.05;letter-spacing:-.045em}.area{border-left:1px solid var(--line);padding-left:20px;white-space:nowrap;font-weight:700;font-size:1.35rem}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;align-items:start}
+.view,.rail{border:1px solid var(--line);background:var(--white);border-radius:15px;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}.buttons{display:flex;gap:6px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:7px 11px;font-weight:620;min-height:39px}.btn:hover,.btn[aria-pressed=true]{background:var(--tint);border-color:#a3bdac}.zoom{width:39px;padding-inline:0;font-size:1.15rem}
+.stage{position:relative;min-height:360px;height:clamp(400px,66vh,730px);background:#eeeFE6}.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pin{position:absolute;transform:translate(-50%,-50%);background:#fbfaf4;color:var(--ink);border:1px solid #a7bcad;border-radius:6px;padding:1px 5px;font-size:.69rem;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px #243c2526}.pin.dimension{background:#e4eee6;color:#275f4d;font-size:.74rem}.pin.selected{background:var(--accent);color:white}.help{border-top:1px solid var(--line);margin:0;padding:10px 14px;color:var(--muted);font-size:.83rem}
+.rail{padding:16px}.rail h2{font-size:1.04rem;margin:0 0 12px}.settings{display:grid;gap:8px;margin:0 0 14px;padding:0 0 14px;border:0;border-bottom:1px solid var(--line)}.settings label{display:flex;gap:8px;align-items:center;font-size:.9rem;min-height:26px}.settings input{accent-color:var(--accent);width:17px;height:17px;margin:0}.selection{min-height:102px;padding:11px;background:var(--tint);border-radius:9px;margin-bottom:14px;font-size:.89rem}.selection strong{display:block}.selection p{margin:.25rem 0 0;color:var(--muted)}details{border-top:1px solid var(--line);padding:8px 0;font-size:.9rem}summary{cursor:pointer;font-weight:650}.items{display:grid;gap:2px;margin-top:5px}.item{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:4px 6px;border:0;border-radius:6px;background:none;font-size:.82rem}.item:hover,.item[aria-pressed=true]{background:var(--tint)}.item b{color:var(--accent);min-width:22px}.model-note{margin:14px 0 0;color:var(--muted);font-size:.8rem}
+.unavailable{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:25px;background:var(--white)}.unavailable[hidden]{display:none}.fallback-plan{width:min(680px,100%);margin:auto}.fallback-plan svg{display:block;width:100%;height:auto}.unavailable p{margin:.25rem 0}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.rail h2,.model-note{grid-column:1/-1}.settings{grid-column:1}.selection{grid-column:2}}
+@media(max-width:500px){header{align-items:start}.area{font-size:1rem;padding-left:8px}.stage{height:450px;min-height:325px}.rail{display:block}.shell{padding:10px}.bar{padding:7px}.btn{padding:5px 8px}.help{font-size:.78rem}.pin{font-size:.6rem}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header><div><div class="project">ЖК «Дружба» · квартира 76</div><h1>Планировка с мебелью</h1></div><div class="area">24,72 м²</div></header>
+  <div class="workspace">
+    <section class="view" aria-label="Просмотр модели">
+      <div class="bar">
+        <div class="buttons" aria-label="Вид">
+          <button class="btn" id="iso" type="button" aria-pressed="true">3D-вид</button>
+          <button class="btn" id="top" type="button" aria-pressed="false">План сверху</button>
+          <button class="btn" id="reset" type="button">Сбросить вид</button>
+        </div>
+        <div class="buttons" aria-label="Масштаб">
+          <button class="btn zoom" id="out" type="button" aria-label="Уменьшить">−</button>
+          <button class="btn zoom" id="in" type="button" aria-label="Увеличить">+</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="view" tabindex="0" aria-label="Интерактивная трёхмерная модель квартиры"></canvas>
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+        <div class="unavailable" id="unavailable" hidden><strong>Браузер не запустил WebGL</strong><p>Ниже доступен план сверху.</p><div class="fallback-plan" id="fallback"></div></div>
+      </div>
+      <p class="help">Перетаскивание — вращение, Shift или правая кнопка — сдвиг. Колесо или щипок — масштаб. Нажми на предмет, чтобы увидеть размер.</p>
+    </section>
+    <aside class="rail">
+      <h2>Состояние планировки</h2>
+      <fieldset class="settings" aria-label="Мебель и отображение">
+        <label><input id="sofa" type="checkbox"> Разложить диван</label>
+        <label><input id="table" type="checkbox"> Раздвинуть стол</label>
+        <label><input id="curtain" type="checkbox"> Закрыть штору во всю стену</label>
+        <label><input id="walls" type="checkbox"> Высокие стены</label>
+        <label><input id="labels" type="checkbox" checked> Подписи и размеры</label>
+        <label><input id="route" type="checkbox"> Проход к лоджии</label>
+      </fieldset>
+      <div class="selection" id="selection" aria-live="polite"><strong>Габариты мебели</strong><p>Выбери предмет на модели или в списке.</p></div>
+      <div id="legend"></div>
+      <p class="model-note">Кухонный ряд — 2100 мм. Штора закрывает стену со стороны лоджии от угла до угла. Высоты остекления, стен и мебели, которых нет на чертеже, показаны условно.</p>
+    </aside>
+  </div>
+</main>
+<script id="source" type="application/json">{"oas":"1.0.0","plan_id":"apartment-76-viewer-revision","units":{"length":"mm","angle":"deg"},"levels":[{"id":"apt76","name":"Квартира 76","elevation_mm":0,"type_name":"IfcBuildingStorey"}],"rooms":[{"id":"living","name":"Жилая зона","usage":"living","boundary_polygon":{"unit":"mm","closed":true,"points":[{"x":0,"y":0},{"x":0,"y":-3775},{"x":3035,"y":-3775},{"x":3035,"y":0}]},"area_m2":11.46,"level":"apt76","type_name":"IfcSpace"},{"id":"kitchen","name":"Кухня-ниша","usage":"kitchen","boundary_polygon":{"unit":"mm","closed":true,"points":[{"x":3035,"y":0},{"x":3035,"y":-3775},{"x":4385,"y":-3775},{"x":4385,"y":0}]},"area_m2":5.1,"level":"apt76","type_name":"IfcSpace"},{"id":"bath","name":"Санузел","usage":"bath","boundary_polygon":{"unit":"mm","closed":true,"points":[{"x":4475,"y":0},{"x":4475,"y":-2085},{"x":6275,"y":-2085},{"x":6275,"y":0}]},"area_m2":3.75,"level":"apt76","type_name":"IfcSpace"},{"id":"hall","name":"Прихожая","usage":"hall","boundary_polygon":{"unit":"mm","closed":true,"points":[{"x":4385,"y":-2175},{"x":4385,"y":-3775},{"x":6275,"y":-3775},{"x":6275,"y":-2175}]},"area_m2":3.02,"level":"apt76","type_name":"IfcSpace"},{"id":"loggia","name":"Лоджия","usage":"loggia","boundary_polygon":{"unit":"mm","closed":true,"points":[{"x":-1070,"y":0},{"x":-1070,"y":-2980},{"x":0,"y":-2980},{"x":0,"y":0}]},"area_m2":3.19,"level":"apt76","type_name":"IfcSpace"}],"walls":[{"id":"north","from":{"x":0,"y":0},"to":{"x":6275,"y":0},"thickness_mm":250,"adjacent_rooms":["living","kitchen","bath"],"level":"apt76","type_name":"IfcWall"},{"id":"east","from":{"x":6275,"y":0},"to":{"x":6275,"y":-3775},"thickness_mm":300,"adjacent_rooms":["bath","hall"],"level":"apt76","type_name":"IfcWall"},{"id":"south","from":{"x":0,"y":-3775},"to":{"x":6275,"y":-3775},"thickness_mm":300,"adjacent_rooms":["living","kitchen","hall"],"level":"apt76","type_name":"IfcWall"},{"id":"west","from":{"x":0,"y":0},"to":{"x":0,"y":-3775},"thickness_mm":300,"adjacent_rooms":["living","loggia"],"level":"apt76","type_name":"IfcWall"},{"id":"bath-west","from":{"x":4385,"y":0},"to":{"x":4385,"y":-2175},"thickness_mm":90,"adjacent_rooms":["kitchen","bath"],"level":"apt76","type_name":"IfcWall"},{"id":"bath-south","from":{"x":4385,"y":-2175},"to":{"x":6275,"y":-2175},"thickness_mm":90,"adjacent_rooms":["bath","hall"],"level":"apt76","type_name":"IfcWall"},{"id":"loggia-north","from":{"x":-1070,"y":0},"to":{"x":0,"y":0},"thickness_mm":120,"adjacent_rooms":["loggia"],"level":"apt76","type_name":"IfcWall"},{"id":"loggia-west","from":{"x":-1070,"y":0},"to":{"x":-1070,"y":-2980},"thickness_mm":120,"adjacent_rooms":["loggia"],"level":"apt76","type_name":"IfcWall"},{"id":"loggia-south","from":{"x":-1070,"y":-2980},"to":{"x":0,"y":-2980},"thickness_mm":120,"adjacent_rooms":["loggia"],"level":"apt76","type_name":"IfcWall"}],"openings":[{"id":"entry","opening_type":"door","in_wall":"east","position_along_wall_mm":2175,"width_mm":1000,"level":"apt76","connects_rooms":["hall"],"type_name":"IfcDoor"},{"id":"bath-door","opening_type":"door","in_wall":"bath-south","position_along_wall_mm":90,"width_mm":800,"level":"apt76","connects_rooms":["bath","hall"],"type_name":"IfcDoor"},{"id":"loggia-window","opening_type":"window","in_wall":"west","position_along_wall_mm":390,"width_mm":910,"level":"apt76","connects_rooms":["living","loggia"],"type_name":"IfcWindow"},{"id":"loggia-door","opening_type":"door","in_wall":"west","position_along_wall_mm":1300,"width_mm":790,"level":"apt76","connects_rooms":["living","loggia"],"type_name":"IfcDoor"}],"furniture":[{"id":"01","name":"Диван-кровать","in_room":"living","position":{"x":1500,"y":-3335},"rotation_deg":0,"dimensions":{"width_mm":1800,"depth_mm":880},"footprint":{"points":[{"x":600,"y":-2895},{"x":600,"y":-3775},{"x":2400,"y":-3775},{"x":2400,"y":-2895}],"closed":true,"unit":"mm"},"type":"furniture","level":"apt76","type_name":"IfcFurniture","note":"Диван сдвинут на 180 мм к шторе. Габарит в разложенном состоянии до 1800 × 2050 мм."},{"id":"02","name":"Раздвижной стол","in_room":"living","position":{"x":2670,"y":-720},"rotation_deg":0,"dimensions":{"width_mm":940,"depth_mm":640,"height_mm":750},"footprint":{"points":[{"x":2200,"y":-400},{"x":2200,"y":-1040},{"x":3140,"y":-1040},{"x":3140,"y":-400}],"closed":true,"unit":"mm"},"type":"furniture","level":"apt76","type_name":"IfcFurniture","note":"Два стула напротив друг друга. Стол раздвигается в сторону окна до 1240 × 640 мм."},{"id":"03","name":"Стул со стороны дивана","in_room":"living","position":{"x":2615,"y":-1295},"rotation_deg":270,"dimensions":{"width_mm":450,"depth_mm":450},"footprint":{"points":[{"x":2390,"y":-1070},{"x":2390,"y":-1520},{"x":2840,"y":-1520},{"x":2840,"y":-1070}],"closed":true,"unit":"mm"},"type":"furniture","level":"apt76","type_name":"IfcFurniture","note":"При разложенном диване в модели задвигается под стол, чтобы освободить проход."},{"id":"03b","name":"Стул у стены","in_room":"living","position":{"y":-235,"x":2615},"rotation_deg":90,"dimensions":{"width_mm":450,"depth_mm":450},"footprint":{"closed":true,"points":[{"y":-10,"x":2390},{"y":-460,"x":2390},{"y":-460,"x":2840},{"y":-10,"x":2840}],"unit":"mm"},"type":"furniture","level":"apt76","type_name":"IfcFurniture","note":"Стоит напротив второго стула. Сиденье частично задвинуто под столешницу."},{"id":"04","name":"ТВ-тумба","in_room":"living","position":{"x":1170,"y":-175},"rotation_deg":0,"dimensions":{"width_mm":900,"depth_mm":350,"height_mm":450},"footprint":{"points":[{"x":720,"y":0},{"x":720,"y":-350},{"x":1620,"y":-350},{"x":1620,"y":0}],"closed":true,"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"Тумба на 170 мм ближе к шторе. Экран повёрнут в сторону центра дивана."},{"id":"05","name":"Комод","in_room":"living","position":{"y":-3575,"x":3415},"rotation_deg":0,"dimensions":{"width_mm":730,"depth_mm":400,"height_mm":900},"footprint":{"closed":true,"points":[{"y":-3375,"x":3050},{"y":-3775,"x":3050},{"y":-3775,"x":3780},{"y":-3375,"x":3780}],"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"Комод перенесён на сторону кухни."},{"id":"06","name":"Столик приставной","in_room":"living","position":{"y":-3500,"x":2820},"rotation_deg":0,"dimensions":{"width_mm":420,"depth_mm":380,"height_mm":500},"footprint":{"closed":true,"points":[{"y":-3310,"x":2610},{"y":-3690,"x":2610},{"y":-3690,"x":3030},{"y":-3310,"x":3030}],"unit":"mm"},"type":"furniture","level":"apt76","type_name":"IfcFurniture","note":"Столик справа от дивана со стороны кухни."},{"id":"07","name":"Шкаф-купе","in_room":"hall","position":{"x":5330,"y":-3485},"rotation_deg":0,"dimensions":{"width_mm":1820,"depth_mm":580},"footprint":{"unit":"mm","closed":true,"points":[{"x":4420,"y":-3195},{"x":4420,"y":-3775},{"x":6240,"y":-3775},{"x":6240,"y":-3195}]},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"600 мм секция для одежды, 610 мм хозяйственная секция, 610 мм обувь и скамья с антресолью."},{"id":"08","name":"Встроенный холодильник","in_room":"kitchen","position":{"y":-3450,"x":4100},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":650},"footprint":{"closed":true,"points":[{"y":-3125,"x":3800},{"y":-3775,"x":3800},{"y":-3775,"x":4400},{"y":-3125,"x":4400}],"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"Пенал рядом со шкафом прихожей. Открывание в сторону кухни. 650 мм — проектная глубина ниши с вентиляционным зазором; сверить с инструкцией производителя."},{"id":"09","name":"Тумба мойки","in_room":"kitchen","position":{"x":4085,"y":-250},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":450},"footprint":{"points":[{"x":3785,"y":-25},{"x":3785,"y":-475},{"x":4385,"y":-475},{"x":4385,"y":-25}],"closed":true,"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"мойка и сортировка отходов"},{"id":"10","name":"Подготовка / ПММ","in_room":"kitchen","position":{"x":4085,"y":-775},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":600},"footprint":{"points":[{"x":3785,"y":-475},{"x":3785,"y":-1075},{"x":4385,"y":-1075},{"x":4385,"y":-475}],"closed":true,"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"ПММ 450 + секция 150"},{"id":"11","name":"Варочная / духовка","in_room":"kitchen","position":{"x":4085,"y":-1325},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":500},"footprint":{"points":[{"x":3785,"y":-1075},{"x":3785,"y":-1575},{"x":4385,"y":-1575},{"x":4385,"y":-1075}],"closed":true,"unit":"mm"},"type":"casework","level":"apt76","type_name":"IfcFurniture","note":"панель на 2 конфорки, ниша духовки 450"},{"id":"12","name":"Ванна","in_room":"bath","position":{"x":5365,"y":-385},"rotation_deg":0,"dimensions":{"width_mm":1700,"depth_mm":700},"footprint":{"unit":"mm","closed":true,"points":[{"x":4515,"y":-35},{"x":4515,"y":-735},{"x":6215,"y":-735},{"x":6215,"y":-35}]},"type":"fixture","level":"apt76","type_name":"IfcSanitaryTerminal","note":"1700 × 700"},{"id":"13","name":"Стиральная машина","in_room":"bath","position":{"y":-1120,"x":4735},"rotation_deg":90,"dimensions":{"width_mm":600,"depth_mm":470},"footprint":{"closed":true,"points":[{"y":-820,"x":4500},{"y":-1420,"x":4500},{"y":-1420,"x":4970},{"y":-820,"x":4970}],"unit":"mm"},"type":"fixture","level":"apt76","type_name":"IfcSanitaryTerminal","note":"Люк обращён к центру санузла. Проектная глубина корпуса 470 мм; место под шланги и открывание люка проверить после выбора модели."},{"id":"14","name":"Тумба с раковиной","in_room":"bath","position":{"x":6000,"y":-1040},"rotation_deg":0,"dimensions":{"width_mm":500,"depth_mm":430},"footprint":{"unit":"mm","closed":true,"points":[{"x":5750,"y":-825},{"x":5750,"y":-1255},{"x":6250,"y":-1255},{"x":6250,"y":-825}]},"type":"fixture","level":"apt76","type_name":"IfcSanitaryTerminal","note":"зеркало-шкаф над раковиной"},{"id":"15","name":"Компактный унитаз","in_room":"bath","position":{"x":5960,"y":-1555},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":370},"footprint":{"unit":"mm","closed":true,"points":[{"x":5660,"y":-1370},{"x":5660,"y":-1740},{"x":6260,"y":-1740},{"x":6260,"y":-1370}]},"type":"fixture","level":"apt76","type_name":"IfcSanitaryTerminal","note":"600 — вылет от стены, 370 — ширина"},{"id":"16","name":"Дополнительная тумба с ящиками","in_room":"kitchen","position":{"x":4085,"y":-1850},"rotation_deg":0,"dimensions":{"width_mm":600,"depth_mm":550},"footprint":{"points":[{"x":3785,"y":-1575},{"x":3785,"y":-2125},{"x":4385,"y":-2125},{"x":4385,"y":-1575}],"closed":true,"unit":"mm"},"type":"casework","type_name":"IfcFurniture","level":"apt76","note":"Тумба 550 × 600 мм продолжает столешницу. Общая длина ряда 2100 мм."}],"connections":[{"from":"hall","to":"bath","type":"direct"},{"from":"hall","to":"kitchen","type":"through"},{"from":"kitchen","to":"living","type":"through"},{"from":"living","to":"loggia","type":"direct"}],"metadata":{"source":"План от застройщика кв 76 (3).pdf","notes":"Расстановка эскизная. Контур лоджии по чертежу, ширина 1070 оценена. Дверь и окно лоджии разделены по графике блока 1700; высоты проемов в исходнике отсутствуют. Оси стен показаны по линиям чистого контура для эскиза. Отдельные предметы могут стоять на границе условной жилой зоны и кухни.","unfolded_sofa":{"points":[{"x":600,"y":-1725},{"x":600,"y":-3775},{"x":2400,"y":-3775},{"x":2400,"y":-1725}],"closed":true,"unit":"mm"},"route_to_loggia":[{"y":-3070,"x":6520},{"y":-3070,"x":5550},{"y":-2640,"x":5210},{"y":-2640,"x":3330},{"y":-1435,"x":3330},{"y":-1435,"x":940},{"y":-1700,"x":545},{"y":-1700,"x":-380}],"extended_table":{"points":[{"x":1900,"y":-400},{"x":1900,"y":-1040},{"x":3140,"y":-1040},{"x":3140,"y":-400}],"closed":true,"unit":"mm"},"references":["https://investtorg.ru/content/furnishing/prezentatsiya_mebel_1_2.pdf#page=4","https://lessons.diskill.ru/pl/fileservice/user/file/download/h/c28b727df29d9319df26ee214a076ce1.pdf#page=5"],"door_leaves":[[[0,2090],[450,1340]],[[4475,2175],[4875,2870]],[[6275,2175],[5750,3020]]],"curtain":{"track_height_mm":2520,"end_z_mm":3775,"x_mm":110,"start_z_mm":0,"bottom_mm":35},"dimension_between_sofa_and_kitchen_mm":1385,"dimension_between_sofa_and_table_mm":685,"kitchen_run_mm":2100,"kitchen_side_clearance_mm":25,"glazed_panels":[{"top_mm":2350,"panes":4,"to_z_mm":2910,"from_z_mm":80,"bottom_mm":450,"from_x_mm":-1070,"to_x_mm":-1070,"id":"loggia-outside"},{"top_mm":2350,"panes":1,"to_z_mm":2910,"from_z_mm":2910,"bottom_mm":450,"from_x_mm":-1070,"to_x_mm":-200,"id":"loggia-return"},{"top_mm":2110,"panes":2,"to_z_mm":1300,"from_z_mm":390,"bottom_mm":830,"from_x_mm":-130,"to_x_mm":-130,"id":"room-window"},{"top_mm":2110,"panes":1,"to_z_mm":1340,"from_z_mm":2090,"bottom_mm":40,"from_x_mm":0,"to_x_mm":450,"id":"room-glazed-door"}],"glazing_notes":"Высоты остекления, разбивка наружных рам и длина открытого полотна показаны условно. Трек шторы вдоль всей стены 3775 мм.","tucked_chair":{"points":[{"x":2390,"y":-665},{"x":2390,"y":-1115},{"x":2840,"y":-1115},{"x":2840,"y":-665}],"closed":true,"unit":"mm"},"dimension_between_sofa_and_chair_mm":610,"route_with_folded_sofa":[{"x":6520,"y":-3070},{"x":5550,"y":-3070},{"x":5210,"y":-2640},{"x":3330,"y":-2640},{"x":3330,"y":-1640},{"x":950,"y":-1640},{"x":540,"y":-1720},{"x":-380,"y":-1720}]}}</script>
+<script>
+'use strict';
+const model = JSON.parse(document.querySelector('#source').textContent);
+const byId = (id) => document.getElementById(id);
+const stage = byId('stage');
+const canvas = byId('view');
+const overlay = byId('overlay');
+const controls = Object.fromEntries(['sofa','table','curtain','walls','labels','route'].map(id => [id,byId(id)]));
+const state = {mode:'iso', az:-.47, el:.91, zoom:1, panX:0, panY:0, selected:null};
+let curtainProgress=0,curtainAnimation=0;
+const furniture = Object.fromEntries(model.furniture.map(item => [item.id,item]));
+const meters = n => n / 1000;
+function bounds(poly) {
+  const xs = poly.points.map(p => meters(p.x));
+  const zs = poly.points.map(p => meters(-p.y));
+  return {x:Math.min(...xs), z:Math.min(...zs), w:Math.max(...xs)-Math.min(...xs), d:Math.max(...zs)-Math.min(...zs)};
+}
+function itemBounds(item) {
+  if (item.id === '01' && controls.sofa.checked) return bounds(model.metadata.unfolded_sofa);
+  if (item.id === '02' && controls.table.checked) return bounds(model.metadata.extended_table);
+  if (item.id === '03' && controls.sofa.checked) return bounds(model.metadata.tucked_chair);
+  return bounds(item.footprint);
+}
+function itemSize(item) {
+  if(item.id==='13'||item.id==='08'){
+    const {width_mm,depth_mm}=item.dimensions;
+    return width_mm+' × '+depth_mm+' мм';
+  }
+  const {w,d} = itemBounds(item);
+  const a = item.in_room === 'kitchen' ? [d,w] : [w,d];
+  return a.map(n => Math.round(n * 1000)).join(' × ') + ' мм';
+}
+const emptySelection = '<strong>Габариты мебели</strong><p>Выбери предмет на модели или в списке.</p>';
+function setSelection(id) {
+  state.selected = id && furniture[id] ? id : null;
+  const panel = byId('selection');
+  panel.replaceChildren();
+  if (!state.selected) panel.innerHTML = emptySelection;
+  else {
+    const item = furniture[state.selected];
+    const title = document.createElement('strong');
+    const dims = document.createElement('span');
+    const note = document.createElement('p');
+    title.textContent = item.id.replace('b','') + ' · ' + item.name;
+    dims.textContent = itemSize(item);
+    note.textContent = item.note || '';
+    panel.append(title,dims,note);
+  }
+  byId('legend').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.item === state.selected)));
+}
+const categories = [['living','Комната'],['hall','Прихожая'],['kitchen','Кухня'],['bath','Санузел']];
+for (const [id,name] of categories) {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  const items = document.createElement('div');
+  items.className = 'items';
+  summary.textContent = name;
+  details.open = id === 'living';
+  for (const item of model.furniture.filter(f => f.in_room === id)) {
+    const button = document.createElement('button');
+    const number = document.createElement('b');
+    button.type = 'button';
+    button.className = 'item';
+    button.dataset.item = item.id;
+    button.setAttribute('aria-pressed','false');
+    number.textContent = item.id.replace('b','');
+    button.append(number, document.createTextNode(item.name));
+    button.addEventListener('click', () => {setSelection(item.id);buildAndDraw();});
+    items.append(button);
+  }
+  details.append(summary,items);
+  byId('legend').append(details);
+}
+
+const palette = {wall:'#e9e6da',wallcap:'#395c4f',oak:'#c99a6e',oaklight:'#e0bd91',linen:'#e9decb',sofa:'#668978',sofalight:'#8ca999',dark:'#283932',black:'#293536',white:'#f8f8ef',water:'#b9d5d1',stone:'#dbd7cd',sage:'#b2bcaa',cream:'#f0ead9',metal:'#93a3a1'};
+function color(hex) {return [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);}
+function normal(a,b,c) {
+  const u = b.map((x,i) => x-a[i]), v = c.map((x,i) => x-a[i]);
+  const n = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const length = Math.hypot(...n) || 1;
+  return n.map(x => x/length);
+}
+let vertices = [], glassVertices = [], hitTriangles = [];
+function quad(a,b,c,d,fill,id) {
+  const n = normal(a,b,c);
+  const shade = .75 + .25*Math.max(0, n[0]*-.4+n[1]*.87+n[2]*.28);
+  const rgb = color(id && id === state.selected ? '#d88f55' : fill).map(x => x*shade);
+  for (const p of [a,b,c,a,c,d]) vertices.push(...p,...rgb);
+  hitTriangles.push({points:[a,b,c],id},{points:[a,c,d],id});
+}
+function box(x,z,w,d,y,h,fill,id,cap=fill) {
+  const a=[x,y,z],b=[x+w,y,z],c=[x+w,y,z+d],e=[x,y,z+d];
+  const A=[x,y+h,z],B=[x+w,y+h,z],C=[x+w,y+h,z+d],E=[x,y+h,z+d];
+  quad(A,E,C,B,cap,id);quad(a,A,B,b,fill,id);quad(b,B,C,c,fill,id);
+  quad(c,C,E,e,fill,id);quad(e,E,A,a,fill,id);quad(a,b,c,e,fill,id);
+}
+function oval(x,z,w,d,y,h,fill,id) {
+  const point = (a,top) => [x+w/2*Math.cos(a),y+(top?h:0),z+d/2*Math.sin(a)];
+  for(let j=0;j<24;j++){
+    const a=j*Math.PI/12,b=(j+1)*Math.PI/12;
+    quad(point(b,false),point(b,true),point(a,true),point(a,false),fill,id);
+    quad([x,y+h,z],point(b,true),point(a,true),[x,y+h,z],fill,id);
+  }
+}
+function bar(a,b,width,y,h,fill,id,cap=fill) {
+  const dx=b[0]-a[0], dz=b[1]-a[1], len=Math.hypot(dx,dz);
+  if(len<.00001)return;
+  const x=-dz*width/(2*len),z=dx*width/(2*len);
+  const p=[a[0]+x,y,a[1]+z],q=[b[0]+x,y,b[1]+z],
+    r=[b[0]-x,y,b[1]-z],s=[a[0]-x,y,a[1]-z];
+  const top=p=>[p[0],p[1]+h,p[2]];
+  quad(top(p),top(q),top(r),top(s),cap,id);
+  quad(p,top(p),top(s),s,fill,id);quad(q,top(q),top(p),p,fill,id);
+  quad(r,top(r),top(q),q,fill,id);quad(s,top(s),top(r),r,fill,id);
+}
+function glazedGeometry(){
+  const frame='#b2c2b9';
+  const tint=color('#a4c9c4');
+  const flat=state.mode==='top';
+  for(const panel of model.metadata.glazed_panels){
+    const a=[meters(panel.from_x_mm),meters(panel.from_z_mm)];
+    const b=[meters(panel.to_x_mm),meters(panel.to_z_mm)];
+    const bottom=flat?.078:meters(panel.bottom_mm), top=flat?.10:meters(panel.top_mm);
+    const width=flat?.022:.041;
+    const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+    bar(a,b,width,bottom,.032,frame);
+    if(flat)continue;
+    bar(a,b,width,top-.032,.032,frame);
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const half=.015/length;
+    for(let i=0;i<=panel.panes;i++){
+      const t=i/panel.panes;
+      bar(at(Math.max(0,t-half)),at(Math.min(1,t+half)),width,bottom,top-bottom,frame);
+    }
+    for(let i=0;i<panel.panes;i++){
+      const left=at(i/panel.panes+half),right=at((i+1)/panel.panes-half);
+      const ll=[left[0],bottom+.03,left[1]],lr=[right[0],bottom+.03,right[1]];
+      const ul=[left[0],top-.03,left[1]],ur=[right[0],top-.03,right[1]];
+      for(const p of [ll,lr,ur,ll,ur,ul])glassVertices.push(...p,...tint);
+    }
+  }
+}
+function stageGeometry() {
+  for (const room of model.rooms) {
+    const b=bounds(room.boundary_polygon);
+    const tiled=room.id==='bath'||room.id==='loggia';
+    const base=tiled?'#c9cbc0':'#c4a886';
+    box(b.x,b.z,b.w,b.d,-.10,.10,base);
+    const plank=tiled?.38:.155;
+    const board=tiled?.43:1.03;
+    const tints=tiled?['#dfded1','#e5e4d9','#e0e1d8']:['#e2bf94','#e8c59c','#e6c39a','#dfbb93','#e7c6a0'];
+    for(let row=0;row*plank<b.d-.01;row++){
+      let col=0, x=0;
+      while(x<b.w-.01) {
+        const width=Math.min(b.w-x,(col===0&&!tiled)?board*((row%3+1)/3):board);
+        const depth=Math.min(b.d-row*plank,plank);
+        if(width>.006&&depth>.006)box(b.x+x+.002,b.z+row*plank+.002,width-.004,depth-.004,0,.007,tints[(row+2*col)%tints.length]);
+        x+=width;col++;
+      }
+    }
+  }
+  const high=controls.walls.checked && state.mode!=='top';
+  const wallHeight=high?2.65:state.mode==='top'?.06:.44;
+  for(const wall of model.walls){
+    const a=[meters(wall.from.x),meters(-wall.from.y)], b=[meters(wall.to.x),meters(-wall.to.y)];
+    const span=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const thickness=meters(wall.thickness_mm);
+    const offset = {
+      north:[0,-1],east:[1,0],south:[0,1],west:[-1,0],
+      'bath-west':[1,0],'bath-south':[0,-1],
+      'loggia-north':[0,-1],'loggia-west':[-1,0],'loggia-south':[0,1]
+    }[wall.id]||[0,0];
+    const pos = s => [a[0]+(b[0]-a[0])*s/span+offset[0]*thickness/2,
+      a[1]+(b[1]-a[1])*s/span+offset[1]*thickness/2];
+    let start=0;
+    const isLoggia=wall.id.startsWith('loggia-');
+    const height=isLoggia?Math.min(.78,wallHeight):wallHeight;
+    const wallSegment=(start,end)=>bar(pos(start),pos(end),thickness,0,height,palette.wall,undefined,palette.wallcap);
+    for(const opening of model.openings.filter(o=>o.in_wall===wall.id).sort((a,b)=>a.position_along_wall_mm-b.position_along_wall_mm)){
+      const lo=meters(opening.position_along_wall_mm), hi=lo+meters(opening.width_mm);
+      wallSegment(start,lo);
+      const left=pos(lo),right=pos(hi);
+      bar(left,right,thickness*.75,.007,.028,opening.opening_type==='door'?'#be9d7f':'#61948e');
+      if(opening.opening_type==='window'){
+        if(high){
+          bar(left,right,thickness,0,.83,palette.wall);
+          bar(left,right,thickness,2.11,.54,palette.wall);
+        }
+      }else if(high)bar(left,right,thickness,2.08,.57,palette.wall);
+      start=hi;
+    }
+    wallSegment(start,span);
+  }
+  for(const door of (model.metadata.door_leaves||[]).slice(1)){
+    const points=door.map(([x,z])=>[meters(x),meters(z)]);
+    bar(points[0],points[1],.037,.03,high?2.02:.09,'#bea68b',undefined,'#ad8e70');
+  }
+}
+function curtainGeometry(){
+  const track=model.metadata.curtain;
+  const x=meters(track.x_mm), near=meters(track.start_z_mm),far=meters(track.end_z_mm);
+  const flat=state.mode==='top';
+  const top=flat?.09:meters(track.track_height_mm);
+  const bottom=flat?.065:meters(track.bottom_mm);
+  const openWidth=.23, drawnWidth=openWidth+(far-near-openWidth)*curtainProgress;
+  bar([x,near],[x,far],.021,top,.019,'#9ba69f');
+  const folds=14;
+  for(let i=0;i<folds;i++){
+    const z=near+i*drawnWidth/folds,next=near+(i+1)*drawnWidth/folds;
+    const mid=(z+next)/2, depth=.035+.015*(1-curtainProgress);
+    bar([x,z],[x+depth,mid],.016,bottom,top-bottom,'#efe0bd');
+    bar([x+depth,mid],[x,next],.013,bottom,top-bottom,'#ded0ac');
+  }
+}
+const detailHeight={ '01':.86,'02':.75,'03':.83,'03b':.83,'04':1.09,'05':.90,'06':.50,'07':2.30,'08':2.30,'09':.91,'10':.91,'11':.91,'12':.60,'13':.86,'14':.87,'15':.77,'16':.91 };
+function modelItem(item){
+  const id=item.id,b=itemBounds(item),{x,z,w,d}=b;
+  const add=(dx,dz,ww,dd,y,h,c,cap)=>box(x+dx,z+dz,ww,dd,y,h,c,id,cap);
+  const ellipse=(dx,dz,ww,dd,y,h,c)=>oval(x+dx,z+dz,ww,dd,y,h,c,id);
+  const p=palette;
+  if(id==='01'){
+    add(.02,0,w-.04,d,.10,.24,p.sofa);
+    add(.035,d-.16,w-.07,.16,.34,.50,p.sofa);
+    add(0,d-.88,.13,.88,.22,.39,p.sofa);
+    add(w-.13,d-.88,.13,.88,.22,.39,p.sofa);
+    if(controls.sofa.checked){
+      add(.14,.025,w-.28,d-.22,.34,.10,p.linen);
+      add(.23,d-.47,.56,.24,.44,.075,p.white);
+      add(w-.79,d-.47,.56,.24,.44,.075,p.white);
+    } else {
+      add(.14,.045,(w-.30)/2,.64,.34,.11,p.sofalight);
+      add(w/2+.01,.045,(w-.30)/2,.64,.34,.11,p.sofalight);
+      add(.17,d-.27,(w-.38)/2,.10,.45,.27,p.sofalight);
+      add(w/2+.02,d-.27,(w-.38)/2,.10,.45,.27,p.sofalight);
+    }
+  } else if(id==='02'){
+    for(const dx of [.09,w-.14])for(const dz of [.08,d-.13])add(dx,dz,.05,.05,.015,.69,p.oak);
+    add(0,0,w,d,.71,.04,p.oak,p.oaklight);
+    if(controls.table.checked)add(w/2-.005,.01,.01,d-.02,.752,.004,p.oak);
+    ellipse(.22,d/2,.105,.105,.755,.014,p.white);
+    ellipse(w*.76,.20,.105,.105,.755,.014,p.white);
+  } else if(id.startsWith('03')){
+    for(const dx of [.045,w-.085])for(const dz of [.042,d-.082])add(dx,dz,.04,.04,.015,.41,p.oak);
+    add(.025,.025,w-.05,d-.05,.42,.055,p.oak,p.linen);
+    const back=id==='03'?d-.045:0;
+    add(.035,back,w-.07,.045,.44,.39,p.oak);
+    add(.05,id==='03'?d-.06:0,w-.10,.06,.66,.17,p.linen);
+  } else if(id==='04'){
+    add(0,0,w,d,.10,.34,p.oak,p.oaklight);
+    add(.35,.11,.20,.14,.44,.05,p.dark);
+    const angle=.104;
+    const screen=(width,offset)=>{
+      const cx=x+w/2+offset*Math.sin(angle),cz=z+.14+offset*Math.cos(angle);
+      const dx=Math.cos(angle)*width/2,dz=Math.sin(angle)*width/2;
+      return [[cx-dx,cz+dz],[cx+dx,cz-dz]];
+    };
+    bar(...screen(w-.05,0),.043,.50,.50,p.dark,id);
+    bar(...screen(w-.09,.028),.012,.522,.454,'#34484c',id);
+  } else if(id==='05'){
+    add(0,0,w,d,.06,.84,p.oak,p.oaklight);
+    for(let i=0;i<3;i++)add(.025,.003,w-.05,.035,.115+.245*i,.215,p.oaklight);
+  } else if(id==='06'){
+    ellipse(w/2,d/2,.063,.063,.02,.45,p.oak);
+    ellipse(w/2,d/2,w,d,.46,.04,p.oaklight);
+  } else if(id==='07'){
+    add(0,0,w,d,.014,.43,p.oak);
+    add(0,0,1.21,d,.44,1.86,p.cream);
+    add(1.21,d-.085,w-1.21,.085,.44,1.43,p.oaklight);
+    add(1.21,0,w-1.21,d,1.87,.43,p.cream);
+    for(const dx of [0,.60])add(dx+.015,.004,.566,.035,.47,1.79,p.sage);
+    add(1.235,.02,w-1.26,d-.035,.442,.047,p.linen);
+  } else if(id==='08'){
+    add(0,0,w,d,.015,2.285,p.cream);
+    add(.017,0,w-.034,.032,.09,.58,p.sage);
+    add(.017,0,w-.034,.032,.68,1.25,p.sage);
+    add(.017,0,w-.034,.032,1.95,.32,p.cream);
+    add(w-.065,-.024,.022,.03,.49,.13,p.dark);
+    add(w-.065,-.024,.022,.03,.78,.20,p.dark);
+    add(.04,-.006,w-.08,.015,.032,.022,p.dark);
+  } else if(item.in_room==='kitchen'){
+    add(.035,0,w-.035,d,.09,.78,p.sage);
+    add(0,0,.045,d,.13,.68,id==='10'?p.metal:p.cream);
+    add(0,0,w,d,.87,.043,p.stone);
+    if (id==='09'){
+      add(.105,.055,.405,d-.11,.914,.009,p.dark);
+      add(.126,.073,.36,d-.147,.924,.011,p.metal);
+      add(.47,d/2,.025,.025,.93,.20,p.metal);
+      add(.395,d/2,.095,.025,1.10,.023,p.metal);
+    }
+    if (id==='11'){
+      add(.12,.085,.35,d-.17,.914,.016,p.black);
+      for(const dz of [.17,d-.16])ellipse(.295,dz,.145,.145,.931,.008,'#596360');
+      add(-.008,.07,.016,d-.14,.38,.33,p.dark);
+    }
+    if(id==='16')for(const y of [.28,.51,.72])add(-.006,.045,.013,d-.09,y,.015,p.oak);
+    if(controls.walls.checked&&state.mode!=='top'){
+      add(w-.32,0,.32,d,1.52,.66,p.cream);
+      if(id==='11')add(w-.39,.05,.36,d-.1,1.43,.085,p.metal);
+    }
+  } else if(id==='12'){
+    add(0,0,w,d,.06,.47,p.white);
+    add(.065,.063,w-.13,d-.126,.531,.012,p.water);
+    add(0,0,.065,d,.53,.065,p.white);add(w-.065,0,.065,d,.53,.065,p.white);
+    add(.065,0,w-.13,.063,.53,.065,p.white);add(.065,d-.063,w-.13,.063,.53,.065,p.white);
+    add(w-.16,.12,.025,.025,.55,.14,p.metal);
+  } else if(id==='13'){
+    add(0,0,w,d,.015,.83,p.white);
+    add(w-.012,.13,.024,d-.26,.22,.37,p.metal);
+    add(w+.010,.17,.012,d-.34,.26,.29,p.dark);
+    add(w-.011,.10,.019,d-.20,.72,.038,p.metal);
+    if(controls.walls.checked&&state.mode!=='top')add(0,0,w*.80,d,1.24,.54,p.cream);
+  } else if(id==='14'){
+    add(.025,0,w-.025,d,.16,.64,p.oak);
+    add(0,0,w,d,.80,.065,p.white);
+    ellipse(w/2,d/2,w*.76,d*.67,.865,.013,p.water);
+    add(w-.075,d/2,.023,.023,.866,.13,p.metal);
+    if(controls.walls.checked&&state.mode!=='top')add(w-.095,0,.085,d,1.20,.61,p.metal);
+  } else if(id==='15'){
+    ellipse(w*.37,d/2,w*.64,d*.89,.045,.34,p.white);
+    ellipse(w*.35,d/2,w*.69,d,.38,.048,p.white);
+    ellipse(w*.34,d/2,w*.48,d*.69,.43,.012,p.water);
+    add(w-.17,0,.17,d,.12,.65,p.white);
+  }
+}
+
+const gl=canvas.getContext('webgl',{antialias:true,preserveDrawingBuffer:false});
+let program,buffer,locations,request=0,dpr=1;
+function shader(kind,source){
+  const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function initialize(){
+  program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+    attribute vec3 position; attribute vec3 rgb;
+    uniform vec3 center, axisX, axisY, toward; uniform vec2 scale, offset;
+    varying vec3 tint;
+    void main(){vec3 p=position-center;
+      gl_Position=vec4(dot(p,axisX)*scale.x+offset.x,dot(p,axisY)*scale.y+offset.y,-dot(p,toward)*0.09,1.0);
+      tint=rgb;
+    }`));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
+    precision mediump float; varying vec3 tint; uniform float alpha;
+    void main(){gl_FragColor=vec4(tint,alpha);}`));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  locations=Object.fromEntries(['center','axisX','axisY','toward','scale','offset','alpha'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const position=gl.getAttribLocation(program,'position'), rgb=gl.getAttribLocation(program,'rgb');
+  gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(rgb);gl.vertexAttribPointer(rgb,3,gl.FLOAT,false,24,12);
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(.938,.940,.905,1);
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+let currentCamera;
+function camera(){
+  const {az,el}=state, sa=Math.sin(az), ca=Math.cos(az), se=Math.sin(el),ce=Math.cos(el);
+  const axisX=[ca,0,-sa],axisY=[-sa*se,ce,-ca*se],toward=[sa*ce,se,ca*ce];
+  const width=canvas.clientWidth||1,height=canvas.clientHeight||1;
+  const corners=[];
+  const high=controls.walls.checked&&state.mode!=='top';
+  for(const x of [-1.21,6.53])for(const z of [-.16,3.96])for(const y of [-.12,high?2.68:2.30])corners.push([x,y,z]);
+  const nx=corners.map(p=>dot(p,axisX)), ny=corners.map(p=>dot(p,axisY));
+  const x0=Math.min(...nx),x1=Math.max(...nx),y0=Math.min(...ny),y1=Math.max(...ny);
+  const midX=(x0+x1)/2,midY=(y0+y1)/2;
+  const pixels=Math.min(width/(x1-x0+.56),height/(y1-y0+.70))*state.zoom;
+  const center=axisX.map((x,i)=>x*midX+axisY[i]*midY);
+  return {axisX,axisY,toward,width,height,pixels,center};
+}
+function project(p){
+  const c=currentCamera,q=p.map((v,i)=>v-c.center[i]);
+  return [c.width/2+dot(q,c.axisX)*c.pixels+state.panX,c.height/2-dot(q,c.axisY)*c.pixels+state.panY,dot(q,c.toward)];
+}
+function renderPins(){
+  overlay.replaceChildren();
+  if(!controls.labels.checked)return;
+  const label=(p,text,cls)=>{
+    const [x,y]=project(p);
+    if(x<20||y<10||x>currentCamera.width-20||y>currentCamera.height-10)return;
+    const div=document.createElement('span');div.className='pin '+cls;div.textContent=text;
+    div.style.left=x+'px';div.style.top=y+'px';overlay.append(div);
+  };
+  for(const item of model.furniture){
+    const b=itemBounds(item);
+    const h=detailHeight[item.id]+.08;
+    label([b.x+b.w/2,h,b.z+b.d/2],item.id.replace('b',''),item.id===state.selected?'selected':'');
+  }
+  if(state.mode==='top') {
+    label([1.52,0,-.27],'3035 мм','dimension');
+    label([3.71,0,-.27],'1350 мм','dimension');
+    label([5.33,0,-.27],'1890 мм','dimension');
+    label([2.65,0,4.17],'Глубина 3775 мм','dimension');
+    label([4.09,0,2.30],'Кухня 2100 мм','dimension');
+    if(controls.sofa.checked){
+      label([3.19,0,1.99],model.metadata.dimension_between_sofa_and_kitchen_mm+' мм до кухни','dimension');
+      label([2.38,0,1.44],model.metadata.dimension_between_sofa_and_chair_mm+' мм до стула','dimension');
+    }
+  }
+}
+function draw(){
+  request=0;
+  if(!gl||!program)return;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  const width=Math.round(canvas.clientWidth*dpr),height=Math.round(canvas.clientHeight*dpr);
+  if(width<1||height<1)return;
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  currentCamera=camera();const c=currentCamera;
+  gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  for(const id of ['center','axisX','axisY','toward'])gl.uniform3fv(locations[id],c[id]);
+  gl.uniform2f(locations.scale,2*c.pixels/c.width,2*c.pixels/c.height);
+  gl.uniform2f(locations.offset,2*state.panX/c.width,-2*state.panY/c.height);
+  gl.uniform1f(locations.alpha,1);
+  gl.drawArrays(gl.TRIANGLES,0,vertices.length/6);
+  if(glassVertices.length){
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform1f(locations.alpha,.19);
+    gl.drawArrays(gl.TRIANGLES,vertices.length/6,glassVertices.length/6);
+    gl.disable(gl.BLEND);gl.depthMask(true);
+  }
+  renderPins();
+}
+function scheduleDraw(){if(!request)request=requestAnimationFrame(draw);}
+function buildAndDraw(){
+  if(!gl||!program)return;
+  vertices=[];glassVertices=[];hitTriangles=[];
+  stageGeometry();
+  glazedGeometry();
+  for(const item of model.furniture)modelItem(item);
+  curtainGeometry();
+  if(controls.route.checked){
+    const routePath=controls.sofa.checked?model.metadata.route_to_loggia:model.metadata.route_with_folded_sofa;
+    const route=routePath.map(p=>[meters(p.x),meters(-p.y)]);
+    for(let i=1;i<route.length;i++){
+      const a=route[i-1],b=route[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const p=t=>[a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l];
+      for(let d=0;d<l;d+=.165)bar(p(d),p(Math.min(d+.099,l)),.027,.017,.006,'#26856d');
+    }
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices.concat(glassVertices)),gl.STATIC_DRAW);
+  scheduleDraw();
+}
+function hit(x,y){
+  let best=-Infinity,result=null;
+  const cache=new WeakMap();
+  const map=p=>{if(!cache.has(p))cache.set(p,project(p));return cache.get(p);};
+  for(const {points,id} of hitTriangles){
+    const [a,b,c]=points.map(map);
+    const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+    if(Math.abs(den)<.0001)continue;
+    const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den;
+    const v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den;
+    if(u<0||v<0||u+v>1)continue;
+    const depth=u*a[2]+v*b[2]+(1-u-v)*c[2];
+    if(depth>best){best=depth;result=id||null;}
+  }
+  return result;
+}
+function selectView(mode) {
+  Object.assign(state,{mode,az:mode==='top'?0:-.47,el:mode==='top'?Math.PI/2:.91,zoom:1,panX:0,panY:0});
+  for(const id of ['top','iso'])byId(id).setAttribute('aria-pressed',String(id===mode));
+  buildAndDraw();
+}
+function zoom(f){state.zoom=Math.min(4,Math.max(.43,state.zoom*f));scheduleDraw();}
+byId('iso').onclick=()=>selectView('iso');
+byId('top').onclick=()=>selectView('top');
+byId('reset').onclick=()=>selectView(state.mode);
+byId('in').onclick=()=>zoom(1.18);
+byId('out').onclick=()=>zoom(1/1.18);
+for(const [name,input] of Object.entries(controls)){
+  if(name!=='curtain')input.addEventListener('change',()=>{setSelection(state.selected);buildAndDraw();});
+}
+controls.curtain.addEventListener('change',()=>{
+  cancelAnimationFrame(curtainAnimation);
+  const start=curtainProgress,target=controls.curtain.checked?1:0,t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){curtainProgress=target;buildAndDraw();return;}
+  function slide(time){
+    const t=Math.min(1,(time-t0)/350);
+    curtainProgress=start+(target-start)*(t*t*(3-2*t));
+    buildAndDraw();
+    if(t<1)curtainAnimation=requestAnimationFrame(slide);
+  }
+  curtainAnimation=requestAnimationFrame(slide);
+});
+const pointers=new Map();
+let moved=false;
+canvas.addEventListener('pointerdown',e=>{
+  if(!pointers.size)moved=false;else moved=true;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2});
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=pointers.get(e.pointerId);
+  if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(Math.hypot(dx,dy)>2)moved=true;
+  if(pointers.size===2){
+    const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+    const before=Math.hypot(p.x-other.x,p.y-other.y);
+    if(before>8)zoom(Math.hypot(e.clientX-other.x,e.clientY-other.y)/before);
+    state.panX+=dx/2;state.panY+=dy/2;
+  }else if(p.pan||state.mode==='top'){state.panX+=dx;state.panY+=dy;}
+  else{state.az-=dx*.008;state.el=Math.max(.23,Math.min(1.48,state.el+dy*.007));}
+  Object.assign(p,{x:e.clientX,y:e.clientY});
+  scheduleDraw();
+});
+canvas.addEventListener('pointerup',e=>{
+  if(!moved&&currentCamera&&e.button===0){
+    const r=canvas.getBoundingClientRect();setSelection(hit(e.clientX-r.left,e.clientY-r.top));buildAndDraw();
+  }
+  pointers.delete(e.pointerId);
+});
+canvas.addEventListener('pointercancel',e=>pointers.delete(e.pointerId));
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012));},{passive:false});
+canvas.addEventListener('keydown',e=>{
+  if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.12);}
+  if(e.key==='-'){e.preventDefault();zoom(1/1.12);}
+  if(e.key.startsWith('Arrow')){
+    e.preventDefault();const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+    const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+    if(state.mode==='top'||e.shiftKey){state.panX+=dx*28;state.panY+=dy*28;}
+    else{state.az+=dx*.11;state.el=Math.max(.23,Math.min(1.48,state.el+dy*.10));}
+    scheduleDraw();
+  }
+});
+function fallback(){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','-1.18 -.12 7.6 4.05');
+  for(const item of [...model.rooms.map(r=>({poly:r.boundary_polygon,color:'#e5dbca'})),...model.furniture.map(f=>({poly:f.footprint,color:'#b2c6b4',name:f.id}))]){
+    const b=bounds(item.poly),rect=document.createElementNS(svg.namespaceURI,'rect');
+    for(const [key,value] of Object.entries({x:b.x,y:b.z,width:b.w,height:b.d,fill:item.color,stroke:'#6b8578','stroke-width':.022}))rect.setAttribute(key,value);
+    svg.append(rect);
+    if(item.name){
+      const text=document.createElementNS(svg.namespaceURI,'text');
+      text.setAttribute('x',b.x+b.w/2);text.setAttribute('y',b.z+b.d/2+.051);
+      text.setAttribute('text-anchor','middle');text.setAttribute('font-size','.16');text.textContent=item.name.replace('b','');svg.append(text);
+    }
+  }
+  byId('fallback').append(svg);
+  byId('unavailable').hidden=false;
+}
+try{if(!gl)throw Error('WebGL unavailable');initialize();buildAndDraw();new ResizeObserver(scheduleDraw).observe(stage);}
+catch(error){console.error(error);fallback();}
+</script>
+</body>
+</html>
