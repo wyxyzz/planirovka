@@ -1,0 +1,1321 @@
+{
+  "oas": "1.0.0",
+  "plan_id": "apartment-76-viewer-revision",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "levels": [
+    {
+      "id": "apt76",
+      "name": "Квартира 76",
+      "elevation_mm": 0,
+      "type_name": "IfcBuildingStorey"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "living",
+      "name": "Жилая зона",
+      "usage": "living",
+      "boundary_polygon": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": -3775
+          },
+          {
+            "x": 3035,
+            "y": -3775
+          },
+          {
+            "x": 3035,
+            "y": 0
+          }
+        ]
+      },
+      "area_m2": 11.46,
+      "level": "apt76",
+      "type_name": "IfcSpace"
+    },
+    {
+      "id": "kitchen",
+      "name": "Кухня-ниша",
+      "usage": "kitchen",
+      "boundary_polygon": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 3035,
+            "y": 0
+          },
+          {
+            "x": 3035,
+            "y": -3775
+          },
+          {
+            "x": 4385,
+            "y": -3775
+          },
+          {
+            "x": 4385,
+            "y": 0
+          }
+        ]
+      },
+      "area_m2": 5.1,
+      "level": "apt76",
+      "type_name": "IfcSpace"
+    },
+    {
+      "id": "bath",
+      "name": "Санузел",
+      "usage": "bath",
+      "boundary_polygon": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 4475,
+            "y": 0
+          },
+          {
+            "x": 4475,
+            "y": -2085
+          },
+          {
+            "x": 6275,
+            "y": -2085
+          },
+          {
+            "x": 6275,
+            "y": 0
+          }
+        ]
+      },
+      "area_m2": 3.75,
+      "level": "apt76",
+      "type_name": "IfcSpace"
+    },
+    {
+      "id": "hall",
+      "name": "Прихожая",
+      "usage": "hall",
+      "boundary_polygon": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 4385,
+            "y": -2175
+          },
+          {
+            "x": 4385,
+            "y": -3775
+          },
+          {
+            "x": 6275,
+            "y": -3775
+          },
+          {
+            "x": 6275,
+            "y": -2175
+          }
+        ]
+      },
+      "area_m2": 3.02,
+      "level": "apt76",
+      "type_name": "IfcSpace"
+    },
+    {
+      "id": "loggia",
+      "name": "Лоджия",
+      "usage": "loggia",
+      "boundary_polygon": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": -1070,
+            "y": 0
+          },
+          {
+            "x": -1070,
+            "y": -2980
+          },
+          {
+            "x": 0,
+            "y": -2980
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "area_m2": 3.19,
+      "level": "apt76",
+      "type_name": "IfcSpace"
+    }
+  ],
+  "walls": [
+    {
+      "id": "north",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 6275,
+        "y": 0
+      },
+      "thickness_mm": 250,
+      "adjacent_rooms": [
+        "living",
+        "kitchen",
+        "bath"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "east",
+      "from": {
+        "x": 6275,
+        "y": 0
+      },
+      "to": {
+        "x": 6275,
+        "y": -3775
+      },
+      "thickness_mm": 300,
+      "adjacent_rooms": [
+        "bath",
+        "hall"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "south",
+      "from": {
+        "x": 0,
+        "y": -3775
+      },
+      "to": {
+        "x": 6275,
+        "y": -3775
+      },
+      "thickness_mm": 300,
+      "adjacent_rooms": [
+        "living",
+        "kitchen",
+        "hall"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "west",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": -3775
+      },
+      "thickness_mm": 300,
+      "adjacent_rooms": [
+        "living",
+        "loggia"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "bath-west",
+      "from": {
+        "x": 4385,
+        "y": 0
+      },
+      "to": {
+        "x": 4385,
+        "y": -2175
+      },
+      "thickness_mm": 90,
+      "adjacent_rooms": [
+        "kitchen",
+        "bath"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "bath-south",
+      "from": {
+        "x": 4385,
+        "y": -2175
+      },
+      "to": {
+        "x": 6275,
+        "y": -2175
+      },
+      "thickness_mm": 90,
+      "adjacent_rooms": [
+        "bath",
+        "hall"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "loggia-north",
+      "from": {
+        "x": -1070,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "thickness_mm": 120,
+      "adjacent_rooms": [
+        "loggia"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "loggia-west",
+      "from": {
+        "x": -1070,
+        "y": 0
+      },
+      "to": {
+        "x": -1070,
+        "y": -2980
+      },
+      "thickness_mm": 120,
+      "adjacent_rooms": [
+        "loggia"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    },
+    {
+      "id": "loggia-south",
+      "from": {
+        "x": -1070,
+        "y": -2980
+      },
+      "to": {
+        "x": 0,
+        "y": -2980
+      },
+      "thickness_mm": 120,
+      "adjacent_rooms": [
+        "loggia"
+      ],
+      "level": "apt76",
+      "type_name": "IfcWall"
+    }
+  ],
+  "openings": [
+    {
+      "id": "entry",
+      "opening_type": "door",
+      "in_wall": "east",
+      "position_along_wall_mm": 2175,
+      "width_mm": 1000,
+      "level": "apt76",
+      "connects_rooms": [
+        "hall"
+      ],
+      "type_name": "IfcDoor"
+    },
+    {
+      "id": "bath-door",
+      "opening_type": "door",
+      "in_wall": "bath-south",
+      "position_along_wall_mm": 90,
+      "width_mm": 800,
+      "level": "apt76",
+      "connects_rooms": [
+        "bath",
+        "hall"
+      ],
+      "type_name": "IfcDoor"
+    },
+    {
+      "id": "loggia-window",
+      "opening_type": "window",
+      "in_wall": "west",
+      "position_along_wall_mm": 390,
+      "width_mm": 910,
+      "level": "apt76",
+      "connects_rooms": [
+        "living",
+        "loggia"
+      ],
+      "type_name": "IfcWindow"
+    },
+    {
+      "id": "loggia-door",
+      "opening_type": "door",
+      "in_wall": "west",
+      "position_along_wall_mm": 1300,
+      "width_mm": 790,
+      "level": "apt76",
+      "connects_rooms": [
+        "living",
+        "loggia"
+      ],
+      "type_name": "IfcDoor"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "01",
+      "name": "Диван-кровать",
+      "in_room": "living",
+      "position": {
+        "x": 1500,
+        "y": -3335
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 1800,
+        "depth_mm": 880
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 600,
+            "y": -2895
+          },
+          {
+            "x": 600,
+            "y": -3775
+          },
+          {
+            "x": 2400,
+            "y": -3775
+          },
+          {
+            "x": 2400,
+            "y": -2895
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "furniture",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Диван сдвинут на 180 мм к шторе. Габарит в разложенном состоянии до 1800 × 2050 мм."
+    },
+    {
+      "id": "02",
+      "name": "Раздвижной стол",
+      "in_room": "living",
+      "position": {
+        "x": 2670,
+        "y": -720
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 940,
+        "depth_mm": 640,
+        "height_mm": 750
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 2200,
+            "y": -400
+          },
+          {
+            "x": 2200,
+            "y": -1040
+          },
+          {
+            "x": 3140,
+            "y": -1040
+          },
+          {
+            "x": 3140,
+            "y": -400
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "furniture",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Два стула напротив друг друга. Стол раздвигается в сторону окна до 1240 × 640 мм."
+    },
+    {
+      "id": "03",
+      "name": "Стул со стороны дивана",
+      "in_room": "living",
+      "position": {
+        "x": 2615,
+        "y": -1295
+      },
+      "rotation_deg": 270,
+      "dimensions": {
+        "width_mm": 450,
+        "depth_mm": 450
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 2390,
+            "y": -1070
+          },
+          {
+            "x": 2390,
+            "y": -1520
+          },
+          {
+            "x": 2840,
+            "y": -1520
+          },
+          {
+            "x": 2840,
+            "y": -1070
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "furniture",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "При разложенном диване в модели задвигается под стол, чтобы освободить проход."
+    },
+    {
+      "id": "03b",
+      "name": "Стул у стены",
+      "in_room": "living",
+      "position": {
+        "y": -235,
+        "x": 2615
+      },
+      "rotation_deg": 90,
+      "dimensions": {
+        "width_mm": 450,
+        "depth_mm": 450
+      },
+      "footprint": {
+        "closed": true,
+        "points": [
+          {
+            "y": -10,
+            "x": 2390
+          },
+          {
+            "y": -460,
+            "x": 2390
+          },
+          {
+            "y": -460,
+            "x": 2840
+          },
+          {
+            "y": -10,
+            "x": 2840
+          }
+        ],
+        "unit": "mm"
+      },
+      "type": "furniture",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Стоит напротив второго стула. Сиденье частично задвинуто под столешницу."
+    },
+    {
+      "id": "04",
+      "name": "ТВ-тумба",
+      "in_room": "living",
+      "position": {
+        "x": 1170,
+        "y": -175
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 900,
+        "depth_mm": 350,
+        "height_mm": 450
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 720,
+            "y": 0
+          },
+          {
+            "x": 720,
+            "y": -350
+          },
+          {
+            "x": 1620,
+            "y": -350
+          },
+          {
+            "x": 1620,
+            "y": 0
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Тумба на 170 мм ближе к шторе. Экран повёрнут в сторону центра дивана."
+    },
+    {
+      "id": "05",
+      "name": "Комод",
+      "in_room": "living",
+      "position": {
+        "y": -3575,
+        "x": 3415
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 730,
+        "depth_mm": 400,
+        "height_mm": 900
+      },
+      "footprint": {
+        "closed": true,
+        "points": [
+          {
+            "y": -3375,
+            "x": 3050
+          },
+          {
+            "y": -3775,
+            "x": 3050
+          },
+          {
+            "y": -3775,
+            "x": 3780
+          },
+          {
+            "y": -3375,
+            "x": 3780
+          }
+        ],
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Комод перенесён на сторону кухни."
+    },
+    {
+      "id": "06",
+      "name": "Столик приставной",
+      "in_room": "living",
+      "position": {
+        "y": -3500,
+        "x": 2820
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 420,
+        "depth_mm": 380,
+        "height_mm": 500
+      },
+      "footprint": {
+        "closed": true,
+        "points": [
+          {
+            "y": -3310,
+            "x": 2610
+          },
+          {
+            "y": -3690,
+            "x": 2610
+          },
+          {
+            "y": -3690,
+            "x": 3030
+          },
+          {
+            "y": -3310,
+            "x": 3030
+          }
+        ],
+        "unit": "mm"
+      },
+      "type": "furniture",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Столик справа от дивана со стороны кухни."
+    },
+    {
+      "id": "07",
+      "name": "Шкаф-купе",
+      "in_room": "hall",
+      "position": {
+        "x": 5045,
+        "y": -3485
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 1250,
+        "depth_mm": 580
+      },
+      "footprint": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 4420,
+            "y": -3195
+          },
+          {
+            "x": 4420,
+            "y": -3775
+          },
+          {
+            "x": 5670,
+            "y": -3775
+          },
+          {
+            "x": 5670,
+            "y": -3195
+          }
+        ]
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Две секции 600 + 650 мм, глубина 580 мм. До стены щита номинально 605 мм. Согласовать свободное открывание щита и проход перед заказом."
+    },
+    {
+      "id": "08",
+      "name": "Встроенный холодильник",
+      "in_room": "kitchen",
+      "position": {
+        "y": -3450,
+        "x": 4100
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 650
+      },
+      "footprint": {
+        "closed": true,
+        "points": [
+          {
+            "y": -3125,
+            "x": 3800
+          },
+          {
+            "y": -3775,
+            "x": 3800
+          },
+          {
+            "y": -3775,
+            "x": 4400
+          },
+          {
+            "y": -3125,
+            "x": 4400
+          }
+        ],
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "Пенал рядом со шкафом прихожей. Открывание в сторону кухни. 650 мм — проектная глубина ниши с вентиляционным зазором; сверить с инструкцией производителя."
+    },
+    {
+      "id": "09",
+      "name": "Тумба мойки",
+      "in_room": "kitchen",
+      "position": {
+        "x": 4085,
+        "y": -250
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 450
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 3785,
+            "y": -25
+          },
+          {
+            "x": 3785,
+            "y": -475
+          },
+          {
+            "x": 4385,
+            "y": -475
+          },
+          {
+            "x": 4385,
+            "y": -25
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "мойка и сортировка отходов"
+    },
+    {
+      "id": "10",
+      "name": "Подготовка / ПММ",
+      "in_room": "kitchen",
+      "position": {
+        "x": 4085,
+        "y": -775
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 600
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 3785,
+            "y": -475
+          },
+          {
+            "x": 3785,
+            "y": -1075
+          },
+          {
+            "x": 4385,
+            "y": -1075
+          },
+          {
+            "x": 4385,
+            "y": -475
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "ПММ 450 + секция 150"
+    },
+    {
+      "id": "11",
+      "name": "Варочная / духовка",
+      "in_room": "kitchen",
+      "position": {
+        "x": 4085,
+        "y": -1325
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 500
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 3785,
+            "y": -1075
+          },
+          {
+            "x": 3785,
+            "y": -1575
+          },
+          {
+            "x": 4385,
+            "y": -1575
+          },
+          {
+            "x": 4385,
+            "y": -1075
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "casework",
+      "level": "apt76",
+      "type_name": "IfcFurniture",
+      "note": "панель на 2 конфорки, ниша духовки 450"
+    },
+    {
+      "id": "12",
+      "name": "Ванна",
+      "in_room": "bath",
+      "position": {
+        "x": 5365,
+        "y": -385
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 1700,
+        "depth_mm": 700
+      },
+      "footprint": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 4515,
+            "y": -35
+          },
+          {
+            "x": 4515,
+            "y": -735
+          },
+          {
+            "x": 6215,
+            "y": -735
+          },
+          {
+            "x": 6215,
+            "y": -35
+          }
+        ]
+      },
+      "type": "fixture",
+      "level": "apt76",
+      "type_name": "IfcSanitaryTerminal",
+      "note": "1700 × 700"
+    },
+    {
+      "id": "13",
+      "name": "Стиральная машина",
+      "in_room": "bath",
+      "position": {
+        "y": -1120,
+        "x": 4735
+      },
+      "rotation_deg": 90,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 470
+      },
+      "footprint": {
+        "closed": true,
+        "points": [
+          {
+            "y": -820,
+            "x": 4500
+          },
+          {
+            "y": -1420,
+            "x": 4500
+          },
+          {
+            "y": -1420,
+            "x": 4970
+          },
+          {
+            "y": -820,
+            "x": 4970
+          }
+        ],
+        "unit": "mm"
+      },
+      "type": "fixture",
+      "level": "apt76",
+      "type_name": "IfcSanitaryTerminal",
+      "note": "Люк обращён к центру санузла. Проектная глубина корпуса 470 мм; место под шланги и открывание люка проверить после выбора модели."
+    },
+    {
+      "id": "14",
+      "name": "Тумба с раковиной",
+      "in_room": "bath",
+      "position": {
+        "x": 6000,
+        "y": -1040
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 500,
+        "depth_mm": 430
+      },
+      "footprint": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 5750,
+            "y": -825
+          },
+          {
+            "x": 5750,
+            "y": -1255
+          },
+          {
+            "x": 6250,
+            "y": -1255
+          },
+          {
+            "x": 6250,
+            "y": -825
+          }
+        ]
+      },
+      "type": "fixture",
+      "level": "apt76",
+      "type_name": "IfcSanitaryTerminal",
+      "note": "зеркало-шкаф над раковиной"
+    },
+    {
+      "id": "15",
+      "name": "Компактный унитаз",
+      "in_room": "bath",
+      "position": {
+        "x": 5960,
+        "y": -1555
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 370
+      },
+      "footprint": {
+        "unit": "mm",
+        "closed": true,
+        "points": [
+          {
+            "x": 5660,
+            "y": -1370
+          },
+          {
+            "x": 5660,
+            "y": -1740
+          },
+          {
+            "x": 6260,
+            "y": -1740
+          },
+          {
+            "x": 6260,
+            "y": -1370
+          }
+        ]
+      },
+      "type": "fixture",
+      "level": "apt76",
+      "type_name": "IfcSanitaryTerminal",
+      "note": "600 — вылет от стены, 370 — ширина"
+    },
+    {
+      "id": "16",
+      "name": "Дополнительная тумба с ящиками",
+      "in_room": "kitchen",
+      "position": {
+        "x": 4085,
+        "y": -1850
+      },
+      "rotation_deg": 0,
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 550
+      },
+      "footprint": {
+        "points": [
+          {
+            "x": 3785,
+            "y": -1575
+          },
+          {
+            "x": 3785,
+            "y": -2125
+          },
+          {
+            "x": 4385,
+            "y": -2125
+          },
+          {
+            "x": 4385,
+            "y": -1575
+          }
+        ],
+        "closed": true,
+        "unit": "mm"
+      },
+      "type": "casework",
+      "type_name": "IfcFurniture",
+      "level": "apt76",
+      "note": "Тумба 550 × 600 мм продолжает столешницу. Общая длина ряда 2100 мм."
+    }
+  ],
+  "connections": [
+    {
+      "from": "hall",
+      "to": "bath",
+      "type": "direct"
+    },
+    {
+      "from": "hall",
+      "to": "kitchen",
+      "type": "through"
+    },
+    {
+      "from": "kitchen",
+      "to": "living",
+      "type": "through"
+    },
+    {
+      "from": "living",
+      "to": "loggia",
+      "type": "direct"
+    }
+  ],
+  "metadata": {
+    "source": "План от застройщика кв 76 (3).pdf",
+    "notes": "Расстановка эскизная. Контур лоджии по чертежу, ширина 1070 оценена. Дверь и окно лоджии разделены по графике блока 1700; высоты проемов в исходнике отсутствуют. Оси стен показаны по линиям чистого контура для эскиза. Отдельные предметы могут стоять на границе условной жилой зоны и кухни.",
+    "unfolded_sofa": {
+      "points": [
+        {
+          "x": 600,
+          "y": -1725
+        },
+        {
+          "x": 600,
+          "y": -3775
+        },
+        {
+          "x": 2400,
+          "y": -3775
+        },
+        {
+          "x": 2400,
+          "y": -1725
+        }
+      ],
+      "closed": true,
+      "unit": "mm"
+    },
+    "route_to_loggia": [
+      {
+        "y": -3070,
+        "x": 6520
+      },
+      {
+        "y": -3070,
+        "x": 5550
+      },
+      {
+        "y": -2640,
+        "x": 5210
+      },
+      {
+        "y": -2640,
+        "x": 3330
+      },
+      {
+        "y": -1435,
+        "x": 3330
+      },
+      {
+        "y": -1435,
+        "x": 940
+      },
+      {
+        "y": -1700,
+        "x": 545
+      },
+      {
+        "y": -1700,
+        "x": -380
+      }
+    ],
+    "extended_table": {
+      "points": [
+        {
+          "x": 1900,
+          "y": -400
+        },
+        {
+          "x": 1900,
+          "y": -1040
+        },
+        {
+          "x": 3140,
+          "y": -1040
+        },
+        {
+          "x": 3140,
+          "y": -400
+        }
+      ],
+      "closed": true,
+      "unit": "mm"
+    },
+    "references": [
+      "https://investtorg.ru/content/furnishing/prezentatsiya_mebel_1_2.pdf#page=4",
+      "https://lessons.diskill.ru/pl/fileservice/user/file/download/h/c28b727df29d9319df26ee214a076ce1.pdf#page=5"
+    ],
+    "door_leaves": [
+      [
+        [
+          0,
+          2090
+        ],
+        [
+          450,
+          1340
+        ]
+      ],
+      [
+        [
+          4475,
+          2175
+        ],
+        [
+          4875,
+          2870
+        ]
+      ],
+      [
+        [
+          6275,
+          2175
+        ],
+        [
+          6800,
+          3020
+        ]
+      ]
+    ],
+    "curtain": {
+      "track_height_mm": 2520,
+      "end_z_mm": 3775,
+      "x_mm": 110,
+      "start_z_mm": 0,
+      "bottom_mm": 35
+    },
+    "dimension_between_sofa_and_kitchen_mm": 1385,
+    "dimension_between_sofa_and_table_mm": 685,
+    "kitchen_run_mm": 2100,
+    "kitchen_side_clearance_mm": 25,
+    "glazed_panels": [
+      {
+        "top_mm": 2350,
+        "panes": 4,
+        "to_z_mm": 2910,
+        "from_z_mm": 80,
+        "bottom_mm": 450,
+        "from_x_mm": -1070,
+        "to_x_mm": -1070,
+        "id": "loggia-outside"
+      },
+      {
+        "top_mm": 2350,
+        "panes": 1,
+        "to_z_mm": 2910,
+        "from_z_mm": 2910,
+        "bottom_mm": 450,
+        "from_x_mm": -1070,
+        "to_x_mm": -200,
+        "id": "loggia-return"
+      },
+      {
+        "top_mm": 2110,
+        "panes": 2,
+        "to_z_mm": 1300,
+        "from_z_mm": 390,
+        "bottom_mm": 830,
+        "from_x_mm": -130,
+        "to_x_mm": -130,
+        "id": "room-window"
+      },
+      {
+        "top_mm": 2110,
+        "panes": 1,
+        "to_z_mm": 1340,
+        "from_z_mm": 2090,
+        "bottom_mm": 40,
+        "from_x_mm": 0,
+        "to_x_mm": 450,
+        "id": "room-glazed-door"
+      }
+    ],
+    "glazing_notes": "Высоты остекления, разбивка наружных рам и длина открытого полотна показаны условно. Трек шторы вдоль всей стены 3775 мм.",
+    "tucked_chair": {
+      "points": [
+        {
+          "x": 2390,
+          "y": -665
+        },
+        {
+          "x": 2390,
+          "y": -1115
+        },
+        {
+          "x": 2840,
+          "y": -1115
+        },
+        {
+          "x": 2840,
+          "y": -665
+        }
+      ],
+      "closed": true,
+      "unit": "mm"
+    },
+    "dimension_between_sofa_and_chair_mm": 610,
+    "route_with_folded_sofa": [
+      {
+        "x": 6520,
+        "y": -3070
+      },
+      {
+        "x": 5550,
+        "y": -3070
+      },
+      {
+        "x": 5210,
+        "y": -2640
+      },
+      {
+        "x": 3330,
+        "y": -2640
+      },
+      {
+        "x": 3330,
+        "y": -1640
+      },
+      {
+        "x": 950,
+        "y": -1640
+      },
+      {
+        "x": 540,
+        "y": -1720
+      },
+      {
+        "x": -380,
+        "y": -1720
+      }
+    ]
+  }
+}
